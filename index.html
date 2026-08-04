@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>judzos</title>
+<meta name="description" content="Projects by judzos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Palette lifted from quartz.config.yaml so the root reads as the same site
+     as /symposium rather than a stray page that happens to link to it. */
+  :root {
+    --light: #f9f4ea;
+    --lightgray: #e9dfc8;
+    --gray: #a08b6e;
+    --darkgray: #4a3b28;
+    --dark: #251a0d;
+    --secondary: #8b5a1a;
+    --tertiary: #c97d2e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --light: #070503;
+      --lightgray: #1e1509;
+      --gray: #5e4c30;
+      --darkgray: #d9b46a;
+      --dark: #f5e8c2;
+      --secondary: #d98930;
+      --tertiary: #f5c040;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+  }
+
+  body {
+    background: var(--light);
+    color: var(--dark);
+    font-family: Spectral, Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    min-height: 100vh;
+  }
+
+  main {
+    width: 100%;
+    max-width: 34rem;
+  }
+
+  h1 {
+    font-weight: 200;
+    font-size: 1.5rem;
+    letter-spacing: 0.02em;
+    margin: 0 0 2.5rem;
+    color: var(--darkgray);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li + li { margin-top: 1.75rem; }
+
+  a.project {
+    display: inline-block;
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--secondary);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  a.project:hover,
+  a.project:focus-visible {
+    color: var(--tertiary);
+    border-bottom-color: var(--tertiary);
+  }
+
+  a.project .arrow {
+    display: inline-block;
+    transition: transform 0.15s ease;
+  }
+
+  a.project:hover .arrow,
+  a.project:focus-visible .arrow {
+    transform: translateX(0.2em);
+  }
+
+  p.blurb {
+    margin: 0.35rem 0 0;
+    font-style: italic;
+    color: var(--gray);
+    max-width: 30rem;
+  }
+
+  @media (max-width: 480px) {
+    body { font-size: 17px; padding: 2.5rem 1.25rem; }
+    h1 { margin-bottom: 2rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>judzos</h1>
+  <ul>
+    <li>
+      <a class="project" href="/symposium/">Symposium <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <p class="blurb">A self-growing research wiki. Sources are works by named
+      authors; credit is computed, not declared.</p>
+    </li>
+  </ul>
+</main>
+</body>
+</html>
