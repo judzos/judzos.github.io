@@ -4,129 +4,377 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>judzos</title>
-<meta name="description" content="Projects by judzos.">
+<meta name="description" content="Projects by judzos: Symposium, a self-growing research wiki, and claude-learn, a Claude Code plugin that teaches one checked step at a time.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307080c'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23e8b54a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,400;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Spectral:ital,wght@0,200;0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
 <style>
-  /* Palette lifted from quartz.config.yaml so the root reads as the same site
-     as /symposium rather than a stray page that happens to link to it. */
+  /* Same night as /symposium: a near-black ground with a cold edge, starlight
+     ink, one warm accent. Each project carries its own light. */
   :root {
-    --light: #f9f4ea;
-    --lightgray: #e9dfc8;
-    --gray: #a08b6e;
-    --darkgray: #4a3b28;
-    --dark: #251a0d;
-    --secondary: #8b5a1a;
-    --tertiary: #c97d2e;
+    --ground: #07080c;
+    --ground-2: #0c0e15;
+    --ink: #eef0f6;
+    --ink-2: #a9afc0;
+    --ink-3: #6a7186;
+    --line: rgba(190, 200, 230, 0.13);
+    --line-strong: rgba(190, 200, 230, 0.26);
+    --card: rgba(190, 200, 230, 0.035);
+    --warm: 232, 181, 74;
+    --cool: 138, 180, 255;
+    --stars: 1;
   }
-  @media (prefers-color-scheme: dark) {
+  @media (prefers-color-scheme: light) {
     :root {
-      --light: #070503;
-      --lightgray: #1e1509;
-      --gray: #5e4c30;
-      --darkgray: #d9b46a;
-      --dark: #f5e8c2;
-      --secondary: #d98930;
-      --tertiary: #f5c040;
+      --ground: #f7f4ee;
+      --ground-2: #efeadf;
+      --ink: #17181d;
+      --ink-2: #4c5060;
+      --ink-3: #6f7382;
+      --line: rgba(30, 34, 50, 0.13);
+      --line-strong: rgba(30, 34, 50, 0.3);
+      --card: rgba(255, 255, 255, 0.55);
+      --warm: 160, 98, 12;
+      --cool: 38, 92, 190;
+      --stars: 0;
     }
   }
 
   * { box-sizing: border-box; }
-
-  html, body {
-    margin: 0;
-    min-height: 100%;
-  }
+  html { -webkit-text-size-adjust: 100%; }
 
   body {
-    background: var(--light);
-    color: var(--dark);
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    background:
+      radial-gradient(120% 70% at 50% -10%, var(--ground-2), transparent 70%),
+      var(--ground);
+    color: var(--ink);
     font-family: Spectral, Georgia, "Times New Roman", serif;
     font-size: 18px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 3rem 1.5rem;
-    min-height: 100vh;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* The sky: two tiled fields of points, thinned where the text runs. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: var(--stars);
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.85) 50%, transparent 51%),
+      radial-gradient(1px 1px at 67% 9%, rgba(255,255,255,.6) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 84% 62%, rgba(255,244,214,.8) 50%, transparent 51%),
+      radial-gradient(1px 1px at 38% 77%, rgba(255,255,255,.55) 50%, transparent 51%),
+      radial-gradient(1px 1px at 52% 41%, rgba(205,220,255,.7) 50%, transparent 51%),
+      radial-gradient(1px 1px at 7% 58%, rgba(255,255,255,.45) 50%, transparent 51%),
+      radial-gradient(1px 1px at 93% 27%, rgba(255,255,255,.5) 50%, transparent 51%),
+      radial-gradient(1px 1px at 24% 94%, rgba(205,220,255,.6) 50%, transparent 51%),
+      radial-gradient(1px 1px at 31% 36%, rgba(255,255,255,.4) 50%, transparent 51%),
+      radial-gradient(1px 1px at 73% 83%, rgba(255,255,255,.45) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 58% 64%, rgba(255,255,255,.5) 50%, transparent 51%),
+      radial-gradient(1px 1px at 16% 71%, rgba(255,244,214,.5) 50%, transparent 51%);
+    background-size:
+      420px 420px, 420px 420px, 420px 420px, 420px 420px,
+      420px 420px, 420px 420px, 420px 420px, 420px 420px,
+      270px 270px, 270px 270px, 270px 270px, 270px 270px;
+    -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(0,0,0,.25), #000 100%);
+            mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(0,0,0,.25), #000 100%);
+  }
+
+  main, footer {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
   }
 
   main {
-    width: 100%;
-    max-width: 34rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: clamp(3.5rem, 12vh, 8rem);
+    padding-bottom: 3rem;
   }
+
+  .mono {
+    font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  header { margin-bottom: clamp(2.5rem, 7vh, 4.5rem); }
 
   h1 {
+    margin: 0.6rem 0 0;
     font-weight: 200;
-    font-size: 1.5rem;
-    letter-spacing: 0.02em;
-    margin: 0 0 2.5rem;
-    color: var(--darkgray);
+    font-size: clamp(3.4rem, 11vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
+  h1 .dot { color: rgb(var(--warm)); }
+
+  .lede {
+    margin: 1.4rem 0 0;
+    max-width: 30rem;
+    font-size: 1.2rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink-2);
   }
 
-  ul {
+  .projects {
     list-style: none;
     margin: 0;
     padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
   }
 
-  li + li { margin-top: 1.75rem; }
+  .card {
+    --c: var(--warm);
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 1.6rem 1.6rem 1.35rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background:
+      radial-gradient(90% 70% at 100% 0%, rgba(var(--c), 0.1), transparent 65%),
+      var(--card);
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+  .card.cool { --c: var(--cool); }
 
-  a.project {
-    display: inline-block;
-    font-size: 1.35rem;
-    font-weight: 400;
-    color: var(--secondary);
+  .card:hover,
+  .card:focus-within {
+    border-color: rgba(var(--c), 0.55);
+    transform: translateY(-3px);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .card-top .mark {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgb(var(--c));
+    box-shadow: 0 0 14px 2px rgba(var(--c), 0.55);
+  }
+
+  h2 {
+    margin: 2.2rem 0 0;
+    font-weight: 300;
+    font-size: clamp(1.9rem, 4.5vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+  /* The whole card opens the site; the repo link sits above it. */
+  h2 a {
+    color: inherit;
     text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: color 0.15s ease, border-color 0.15s ease;
   }
-
-  a.project:hover,
-  a.project:focus-visible {
-    color: var(--tertiary);
-    border-bottom-color: var(--tertiary);
+  h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
   }
-
-  a.project .arrow {
+  h2 a:focus-visible { outline: none; }
+  h2 a:focus-visible::after {
+    outline: 2px solid rgb(var(--c));
+    outline-offset: 3px;
+  }
+  h2 .arrow {
     display: inline-block;
-    transition: transform 0.15s ease;
+    margin-left: 0.15em;
+    color: rgb(var(--c));
+    font-weight: 200;
+    transition: transform 0.25s ease;
+  }
+  .card:hover h2 .arrow,
+  .card:focus-within h2 .arrow { transform: translateX(0.22em); }
+
+  .blurb {
+    margin: 0.7rem 0 1.6rem;
+    color: var(--ink-2);
+    font-weight: 300;
+    font-size: 1.05rem;
+    line-height: 1.55;
   }
 
-  a.project:hover .arrow,
-  a.project:focus-visible .arrow {
-    transform: translateX(0.2em);
+  .tags {
+    list-style: none;
+    margin: auto 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .tags li {
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.66rem;
+    color: var(--ink-2);
   }
 
-  p.blurb {
-    margin: 0.35rem 0 0;
-    font-style: italic;
-    color: var(--gray);
-    max-width: 30rem;
+  .card-foot {
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .card-foot .path {
+    text-transform: none;
+    letter-spacing: 0.02em;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
-  @media (max-width: 480px) {
-    body { font-size: 17px; padding: 2.5rem 1.25rem; }
-    h1 { margin-bottom: 2rem; }
+  .repo {
+    position: relative;
+    z-index: 2;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  }
+  .repo svg { width: 14px; height: 14px; fill: currentColor; }
+  .repo:hover,
+  .repo:focus-visible {
+    border-color: rgb(var(--c));
+    color: rgb(var(--c));
+    background: rgba(var(--c), 0.08);
+    outline: none;
+  }
+
+  footer {
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+  }
+  footer a {
+    color: var(--ink-2);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  footer a:hover,
+  footer a:focus-visible { color: rgb(var(--warm)); border-bottom-color: currentColor; }
+
+  @media (max-width: 720px) {
+    .projects { grid-template-columns: 1fr; }
+    main { justify-content: flex-start; }
+    h2 { margin-top: 1.6rem; }
+  }
+  @media (max-width: 400px) {
+    main, footer { padding-left: 1rem; padding-right: 1rem; }
+    .card { padding: 1.25rem 1.15rem 1.1rem; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    header, .projects > li { animation: rise 0.7s cubic-bezier(.2,.7,.2,1) both; }
+    .projects > li:nth-child(1) { animation-delay: 0.1s; }
+    .projects > li:nth-child(2) { animation-delay: 0.2s; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
   }
 </style>
 </head>
 <body>
 <main>
-  <h1>judzos</h1>
-  <ul>
+  <header>
+    <div class="mono">Projects</div>
+    <h1>judzos<span class="dot">.</span></h1>
+    <p class="lede">Tools for reading widely and learning things properly.</p>
+  </header>
+
+  <ul class="projects">
     <li>
-      <a class="project" href="/symposium/">Symposium <span class="arrow" aria-hidden="true">&rarr;</span></a>
-      <p class="blurb">A self-growing research wiki. Sources are works by named
-      authors; credit is computed, not declared.</p>
+      <article class="card">
+        <div class="card-top">
+          <span class="mono">01 &middot; Research wiki</span>
+          <span class="mark" aria-hidden="true"></span>
+        </div>
+        <h2><a href="/symposium/">Symposium <span class="arrow" aria-hidden="true">&rarr;</span></a></h2>
+        <p class="blurb">A self-growing research wiki. Sources are works by named authors; credit is computed, not declared.</p>
+        <ul class="tags mono" aria-label="Features">
+          <li>Named authors</li>
+          <li>Computed credit</li>
+          <li>3D graph</li>
+        </ul>
+        <div class="card-foot">
+          <span class="mono path">judzos.github.io/symposium</span>
+          <a class="repo mono" href="https://github.com/judzos/symposium" aria-label="Symposium repository on GitHub">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            Repo
+          </a>
+        </div>
+      </article>
     </li>
     <li>
-      <a class="project" href="/ixcarus/">ixcarus-wiki <span class="arrow" aria-hidden="true">&rarr;</span></a>
-      <p class="blurb">Research notes and learning paths drawn from the published work of ixcarus.</p>
+      <article class="card cool">
+        <div class="card-top">
+          <span class="mono">02 &middot; Claude Code plugin</span>
+          <span class="mark" aria-hidden="true"></span>
+        </div>
+        <h2><a href="/claude-learn/">claude-learn <span class="arrow" aria-hidden="true">&rarr;</span></a></h2>
+        <p class="blurb">A learning harness for Claude Code. It probes what you know, plans the steps to your goal, and teaches one checked step at a time.</p>
+        <ul class="tags mono" aria-label="Features">
+          <li>Practice sessions</li>
+          <li>Knowledge graph</li>
+          <li>Obsidian</li>
+        </ul>
+        <div class="card-foot">
+          <span class="mono path">judzos.github.io/claude-learn</span>
+          <a class="repo mono" href="https://github.com/judzos/claude-learn" aria-label="claude-learn repository on GitHub">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            Repo
+          </a>
+        </div>
+      </article>
     </li>
   </ul>
 </main>
+
+<footer class="mono">
+  <a href="https://github.com/judzos">github.com/judzos</a>
+</footer>
 </body>
 </html>
