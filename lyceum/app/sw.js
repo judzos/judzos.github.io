@@ -1,4 +1,4 @@
-const cacheName = 'lyceum-387c2dd918633cda'
+const cacheName = 'lyceum-477faae6e39c541f'
 const files = [
   './',
   './index.html',

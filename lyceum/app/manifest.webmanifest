@@ -7,7 +7,7 @@
   "display": "standalone",
   "theme_color": "#101112",
   "background_color": "#101112",
-  "description": "Private lessons, reading and recall on your device.",
+  "description": "Guided lessons with quizzes and a map of what you’ve learned.",
   "icons": [
     {
       "src": "192.png",

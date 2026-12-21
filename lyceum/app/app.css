@@ -1171,3 +1171,47 @@ button.privacy:hover {
 .links small {
   display: block;
 }
+
+/* Prewritten lessons in the web demo */
+.demo-intro {
+  max-width: 62ch;
+}
+.demo-intro a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.demo-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 0.8rem;
+  margin: 1.4rem 0 1rem;
+}
+.demo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.1rem;
+  text-align: left;
+  border-color: var(--rule);
+}
+.demo-card:hover {
+  color: inherit;
+  border-color: var(--accent);
+}
+.demo-card strong {
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 500;
+}
+.demo-card span {
+  margin-top: auto;
+}
+.button-link {
+  padding: 0.7rem 0.92rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+.button-link:hover {
+  background: var(--accent);
+  color: var(--paper);
+}

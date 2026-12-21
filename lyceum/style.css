@@ -43,7 +43,7 @@ html:not(.js) .mode-toggle { display: none; }
 
 /* hero */
 .hero { position: relative; isolation: isolate; padding-block: var(--space-3xl) var(--space-2xl); min-height: min(calc(100svh - 64px), 920px); display: grid; align-items: end; }
-.field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; background-image: radial-gradient(var(--color-glyph-1) 1px, transparent 1.5px); background-size: var(--cell-w) var(--cell-h); }
+.field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 .field__toggle { position: absolute; right: var(--gutter); bottom: var(--space-lg); }
 html:not(.js) .field__toggle { display: none; }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -405,6 +405,8 @@ html:not(.js) .kg__list button { pointer-events: none; }
 .key--primary:hover { background:var(--color-accent); color:var(--color-accent-ink); }
 
 /* Lyceum */
+:root { --color-star: #4a57b5; }
+:root[data-mode="dark"], :root:not([data-mode]) { --color-star: #aab4ff; }
 .routes a { color: var(--color-graphite-ink); }
 @media (max-width: 60rem) { .routes { grid-template-columns: minmax(0, 1fr); } .routes li { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 40rem) { .compare td[data-label]::before { content: attr(data-label) ": "; color: var(--color-muted); } }
