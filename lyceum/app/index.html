@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101112"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./180.png"><link rel="icon" href="./192.png">
+    <title>Lyceum</title>
+    <link rel="stylesheet" href="./app.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#home">lyceum<span>.</span></a>
+      <nav>
+        <a href="#home">Home</a><a href="#lesson">Lessons</a><a href="#practice">Practice</a>
+        <a href="#explore">Explore</a><a href="#notes">Notes</a><a href="#settings">Settings</a>
+        <a class="atlas-link" href="#atlas">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M3 14 7 5l6 6 4-8M13 11l3 6" fill="none" stroke="currentColor" stroke-width="1.2" />
+            <circle cx="3" cy="14" r="2" />
+            <circle cx="7" cy="5" r="1.8" />
+            <circle cx="13" cy="11" r="2.2" />
+            <circle cx="17" cy="3" r="1.6" />
+            <circle cx="16" cy="17" r="1.5" />
+          </svg>
+          Atlas
+        </a>
+      </nav>
+      <small id="agent"></small>
+    </header>
+    <div id="status" role="status"></div>
+    <main id="main">Opening workspace…</main>
+    
+    <footer>
+      <a href="#install">Download &amp; phone ↗</a><span id="folder"></span
+      ><a href="#about">How Lyceum works ↗</a>
+    </footer>
+  <template id="download">
+  <article class="install">
+    <a class="eyebrow" href="#home">← Open Lyceum</a>
+    <h1>Add Lyceum to your device</h1>
+    <p>
+      Keep a lesson in your pocket. The web app saves your notes, three starter readings, quizzes and Atlas on
+      this device. Open it once online to prepare for offline study.
+    </p>
+    <button class="primary" id="install-now" hidden>Install on this device</button>
+    <h2>iPhone and iPad</h2>
+    <p>
+      Open <a href="./">Lyceum in Safari</a>. Tap Share, then Add to Home Screen. Turn on Open as Web App if
+      shown, then tap Add. Launch Lyceum from its new icon before starting a lesson.
+    </p>
+    <h2>Android and desktop browsers</h2>
+    <p>
+      In Chrome or Edge, open the browser menu and choose Install app or Add to Home screen. On a computer,
+      look for the install icon in the address bar. You can also keep using this site in a tab.
+    </p>
+    <h2>Keep a copy</h2>
+    <p>
+      Clearing browser data or removing an app can erase your lessons. Export before switching devices. Your
+      backup includes notes, answers and quiz keys in plain text. Keep it private. Restore adds new lessons
+      and refuses conflicting edits.
+    </p>
+    <button id="backup">Export lessons</button>
+    <label>Restore from a backup <input type="file" accept=".json,application/json" /></label>
+    <output role="status"></output>
+  </article>
+</template>
+</body>
+</html>
